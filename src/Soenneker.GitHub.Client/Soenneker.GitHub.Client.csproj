@@ -45,6 +45,6 @@
     
     <ItemGroup>
 <PackageReference Include="Octokit" Version="14.0.0" />
-      <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.921" />
+      <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.922" />
     </ItemGroup>
 </Project>
