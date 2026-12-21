@@ -44,4 +44,12 @@ public class GitHubClientUtilTests : HostedUnitTest
         GitHubClient client = await _util.Get(cancellationToken);
         client.Should().NotBeNull();
     }
+
+    [Test]
+    public async ValueTask ClientsAreReusedOnlyForMatchingTokens(CancellationToken cancellationToken)
+    {
+        GitHubClient first = await _util.Get("test-token", cancellationToken);
+        (await _util.Get("test-token", cancellationToken)).Should().BeSameAs(first);
+        (await _util.Get("TEST-TOKEN", cancellationToken)).Should().NotBeSameAs(first);
+    }
 }

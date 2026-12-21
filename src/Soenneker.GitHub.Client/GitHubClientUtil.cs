@@ -12,7 +12,7 @@ namespace Soenneker.GitHub.Client;
 
 public sealed class GitHubClientUtil : IGitHubClientUtil
 {
-    private readonly ConcurrentDictionary<string, GitHubClient> _clients = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, GitHubClient> _clients = new(concurrencyLevel: 4, capacity: 7, comparer: StringComparer.Ordinal);
     private readonly ILogger<GitHubClientUtil> _logger;
     private readonly IConfiguration _config;
 
